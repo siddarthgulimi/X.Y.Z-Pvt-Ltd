@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # XYZ Pvt. Ltd. — Corporate Website
 
 Full-stack corporate site: static frontend (HTML5/CSS3/vanilla JS) + a Node.js/Express API
@@ -100,3 +101,7 @@ A modern, full-stack enterprise web application built around an engineering blue
    ```bash
    git clone [https://github.com/siddarthgulimi/X.Y.Z-Pvt-Ltd.git](https://github.com/siddarthgulimi/X.Y.Z-Pvt-Ltd.git)
 
+=======
+# X.Y.Z-Pvt-Ltd
+X.Y.Z Pvt Ltd Services
+>>>>>>> ddd1199945bb689df39708e7ff2e975ce8e8bfad
