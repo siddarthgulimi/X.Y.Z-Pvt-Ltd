@@ -1,89 +1,369 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Careers — XYZ Pvt. Ltd.</title>
-<meta name="description" content="Open roles at XYZ Pvt. Ltd. Apply directly with your resume through our Careers portal.">
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYZ Pvt. Ltd. - Careers</title>
+    
+    <!-- Importing the cool, modern Plus Jakarta Sans font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        /* --- Global Glassmorphism Navigation Bar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .logo { 
+            font-size: 20px; 
+            font-weight: 700; 
+            letter-spacing: -0.5px; 
+            color: #1a2b3c; 
+        }
+
+        .logo span { 
+            color: #ea580c; 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            margin-left: 10px; 
+            font-weight: 600; 
+        }
+
+        .nav-links a {
+            text-decoration: none; 
+            color: #556b80; 
+            font-size: 13px; 
+            font-weight: 600;
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            margin-left: 30px;
+            padding-bottom: 5px; 
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active { 
+            color: #1a2b3c; 
+            border-bottom: 2px solid #ea580c; 
+        }
+
+        /* --- Base Page & Form Styling --- */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #eef2f3 0%, #d9e4ec 100%);
+            padding: 120px 20px 50px 20px; /* Added top padding to prevent nav overlap */
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03), inset 0 1px 0 rgba(255,255,255,1);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            margin: 20px auto;
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            color: #556b80;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cdd6df;
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: #333;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ea580c;
+        }
+
+        .file-upload-box {
+            border: 1px dashed #b0c4d6;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        .submit-btn {
+            background-color: #ea580c;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #c24106;
+        }
+
+        /* --- Floating Back to Home Button --- */
+        .back-home-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #123255;
+            color: #EEF2F5;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid rgba(15, 36, 58, 0.22);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .back-home-float:hover {
+            background: #E8590C;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- Windows Vista Modal Styles --- */
+        .vista-modal-overlay {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vista-window {
+            width: 420px;
+            background: rgba(240, 248, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 
+                inset 0 1px 0 rgba(255,255,255,0.8), 
+                inset 0 0 5px rgba(255,255,255,0.5), 
+                0 8px 15px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            animation: popIn 0.3s ease-out;
+        }
+
+        .vista-titlebar {
+            background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(150,190,220,0.8) 100%);
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+
+        .vista-close-btn {
+            background: #d9534f; 
+            color: white; 
+            border: 1px solid #d43f3a; 
+            border-radius: 3px; 
+            cursor: pointer; 
+            font-weight: bold;
+            padding: 2px 6px;
+        }
+
+        .vista-content {
+            background: #ffffff;
+            padding: 20px;
+            font-size: 14px;
+            color: #333;
+            border-top: 1px solid #a0c4e4;
+        }
+
+        .vista-btn {
+            background: linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 100%);
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            padding: 6px 20px; 
+            cursor: pointer;
+            margin-left: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        .vista-btn:hover { background: #e0e0e0; }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
 </head>
-<body class="sheet-frame">
-<span class="reg-tr"></span><span class="reg-bl"></span>
+<body>
 
-<header class="site-header">
-  <div class="nav-inner">
-    <a class="brand" href="index.html">XYZ Pvt. Ltd. <span class="brand-code">SHEET&nbsp;05</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation">MENU</button>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="industries.html">Industries</a>
-      <a href="careers.html" class="active">Careers</a>
-      <a href="contact.html">Contact</a>
+    <!-- Universal Glassmorphism Navigation Bar -->
+    <nav>
+        <div class="logo">XYZ Pvt. Ltd. <span>Sheet 03</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="industries.html">Industries</a>
+            <a href="careers.html" class="active">Careers</a>
+            <a href="contact.html">Contact</a>
+            <!-- Universal Feedback Link -->
+            <a href="feedback.html" style="color: #ea580c; font-weight: 700;">Feedback</a>
+        </div>
     </nav>
-  </div>
-</header>
 
-<main>
-  <div class="page-hero">
-    <span class="eyebrow mono">01 / Careers</span>
-    <h1>Build the systems, not just ship features.</h1>
-    <p style="max-width:640px; color:var(--mono-gray);">We're a small team that cares about craft — clean architecture, honest estimates, and code that's still readable a year later. Apply below with your resume.</p>
-  </div>
+    <!-- Main Application Form -->
+    <div class="form-card">
+        <h2>Apply now</h2>
+        <form id="careersForm">
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" name="fullName" value="Siddharth Gulimi" required>
+            </div>
 
-  <section style="padding-top:0;">
-    <div class="grid grid-3" style="margin-bottom:40px;">
-      <div class="spec-card"><span class="spec-code">ROLE-01</span><h3>Full-Stack Engineer</h3><p>Node.js/Express + PostgreSQL. Own features end-to-end.</p></div>
-      <div class="spec-card"><span class="spec-code">ROLE-02</span><h3>Security Engineer</h3><p>Lead audits and hardening across client and internal systems.</p></div>
-      <div class="spec-card"><span class="spec-code">ROLE-03</span><h3>AI Engineer</h3><p>Design and ship applied AI features into production workflows.</p></div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" name="email" value="2420030329@klh.edu.in" required>
+            </div>
+
+            <div class="form-group">
+                <label>Role You're Applying For</label>
+                <select name="role" class="form-control" required>
+                    <option value="" disabled selected>Select a role...</option>
+                    <optgroup label="Engineering & Development">
+                        <option value="Security Engineer">Security Engineer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="AI/ML Engineer">AI/ML Engineer</option>
+                        <option value="Cloud Architect">Cloud Architect</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="QA Automation Tester">QA Automation Tester</option>
+                    </optgroup>
+                    <optgroup label="Data & IT">
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Database Administrator">Database Administrator</option>
+                        <option value="Systems Administrator">Systems Administrator</option>
+                        <option value="IT Support Specialist">IT Support Specialist</option>
+                    </optgroup>
+                    <optgroup label="Product, Design & Management">
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="Product Manager">Product Manager</option>
+                        <option value="Scrum Master">Scrum Master</option>
+                    </optgroup>
+                    <optgroup label="Corporate & Business">
+                        <option value="Human Resources Manager">Human Resources Manager</option>
+                        <option value="Technical Sales Executive">Technical Sales Executive</option>
+                        <option value="Marketing Coordinator">Marketing Coordinator</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Resume (.PDF OR .DOCX, MAX 5MB)</label>
+                <div class="file-upload-box">
+                    <input type="file" name="resume" accept=".pdf,.docx" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
+        </form>
     </div>
 
-    <form id="apply-form" class="card-form" enctype="multipart/form-data">
-      <h3 class="mono" style="color:var(--ink); text-transform:none; font-family:var(--font-display); font-size:1.05rem; margin-bottom:20px;">Apply now</h3>
+    <!-- Windows Vista Application Modal -->
+    <div id="appVistaModal" class="vista-modal-overlay">
+        <div class="vista-window">
+            <div class="vista-titlebar">
+                <span>Application Received</span>
+                <button class="vista-close-btn" onclick="closeAppModal()">X</button>
+            </div>
+            <div class="vista-content">
+                <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <img src="https://img.icons8.com/color/48/000000/info.png" alt="Info" style="margin-right: 15px;">
+                    <h3 style="margin: 0; color: #003399;">Application Successful!</h3>
+                </div>
+                <p>Your resume and details have been securely uploaded to our system.</p>
+                <p>We are constantly looking to improve our applicant experience. Would you mind taking a brief moment to leave some feedback on our process?</p>
+                
+                <div style="text-align: right; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                    <button class="vista-btn" onclick="redirectToFeedback()" style="background: linear-gradient(180deg, #d4edda 0%, #c3e6cb 100%); font-weight: bold; color: #155724;">Give Feedback</button>
+                    <button class="vista-btn" onclick="closeAppModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-      <div class="field">
-        <label for="fullName">Full name</label>
-        <input type="text" id="fullName" name="fullName" required>
-      </div>
-      <div class="field">
-        <label for="apply-email">Email</label>
-        <input type="email" id="apply-email" name="email" required>
-      </div>
-      <div class="field">
-        <label for="role">Role you're applying for</label>
-        <select id="role" name="role" required>
-          <option value="">Select a role</option>
-          <option>Full-Stack Engineer</option>
-          <option>Security Engineer</option>
-          <option>AI Engineer</option>
-          <option>Other / General application</option>
-        </select>
-      </div>
-      <div class="field field-file">
-        <label for="resume">Resume (.pdf or .docx, max 5MB)</label>
-        <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
-      </div>
-      <button type="submit" class="btn btn-primary">Submit application</button>
-      <div id="apply-msg" class="form-msg"></div>
-    </form>
-  </section>
-</main>
+    <!-- Floating Back to Home Button -->
+    <a href="index.html" class="back-home-float">&larr; Back to Home</a>
 
-<footer class="title-block">
-  <div class="title-block-inner">
-    <div class="tb-cell"><span class="mono">Project</span><strong>XYZ Pvt. Ltd. — Corporate Site</strong></div>
-    <div class="tb-cell"><span class="mono">Sheet</span><strong>05 / Careers</strong></div>
-    <div class="tb-cell"><span class="mono">Scale</span><strong>Responsive</strong></div>
-    <div class="tb-cell"><span class="mono">Rev</span><strong>1.0</strong></div>
-    <div class="tb-cell"><span class="mono">Status</span><strong>In development</strong></div>
-  </div>
-  <div class="title-block-bottom">
-    <span>&copy; 2026 XYZ Pvt. Ltd. All rights reserved.</span>
-    <span>Consulting &middot; HR Solutions &middot; Software Development &middot; AI &amp; Innovation &middot; Cybersecurity</span>
-  </div>
-</footer>
+    <!-- Interceptor Script -->
+    <script>
+        const appForm = document.getElementById('careersForm');
+        
+        appForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            document.getElementById('appVistaModal').style.display = 'flex';
+        });
 
-<script src="js/main.js"></script>
+        function closeAppModal() {
+            document.getElementById('appVistaModal').style.display = 'none';
+            appForm.reset(); 
+        }
+
+        function redirectToFeedback() {
+            window.location.href = 'feedback.html'; 
+        }
+    </script>
 </body>
 </html>

@@ -73,12 +73,30 @@ locally.
   Basic-Auth dashboard.
 - **i18n, dark mode, GSAP animations** on the frontend.
 
-## Pushing to GitHub
+# XYZ Pvt. Ltd. — Corporate Blueprint Engineering System
 
-From the project root:
+A modern, full-stack enterprise web application built around an engineering blueprint and drafting aesthetic. The project merges classic technical documentation layouts with interactive Node.js backend services, database-backed enquiry workflows, and vintage Windows Vista Aero Glass confirmation modals.
 
-```bash
-git remote add origin <your-repo-url>
-git branch -M main
-git push -u origin main
-```
+## 📐 Design Concept & Architecture
+* **The Blueprint Theme:** The site is designed as a set of technical drawings complete with corner registration marks, a faint drafting grid, and custom technical title block footers (replacing generic web footers).
+* **Core Engine Dispatch Layer:** Features an interactive Vis.js architectural node network where users can inspect service relationships and hover over micro-nodes for specifications.
+* **Aero Glass UI Modals:** Form submissions intercept standard routing to trigger authentic, frosted-glass Windows Vista confirmation windows.
+
+## 🚀 Service Lines
+1. **SVC-01: Consulting** — Technical and business strategy engagements, architecture reviews, and roadmap planning.
+2. **SVC-02: Human Resource Solutions** — HR process design and automated applicant workflows powering the Careers portal.
+3. **SVC-03: Software Development** — Full-stack builds on Node.js/Express with PostgreSQL.
+4. **SVC-04: AI & Innovative Solutions** — Applied AI features, smart keyword analytics chat filtering, and decision automation.
+5. **SVC-05: Cybersecurity** — Vulnerability audits, secure-by-default engineering reviews, and infrastructure hardening.
+
+## 🛠️ Technology Stack
+* **Frontend:** HTML5, CSS3 (Custom Grid System & Variables), JavaScript (ES6+), Vis.js Network.
+* **Backend:** Node.js, Express.js.
+* **Database:** PostgreSQL with parameterized queries.
+* **Styling Inspiration:** Classic engineering schematics paired with Windows Vista Aero glassmorphism.
+
+## ⚙️ Local Setup & Installation
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/siddarthgulimi/X.Y.Z-Pvt-Ltd.git](https://github.com/siddarthgulimi/X.Y.Z-Pvt-Ltd.git)
+

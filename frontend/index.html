@@ -15,13 +15,15 @@
     <a class="brand" href="index.html">XYZ Pvt. Ltd. <span class="brand-code">SHEET&nbsp;01</span></a>
     <button class="nav-toggle" aria-label="Toggle navigation">MENU</button>
     <nav class="main-nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="industries.html">Industries</a>
-      <a href="careers.html">Careers</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="industries.html">Industries</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact</a>
+    <!-- Add Feedback Link Here -->
+    <a href="feedback.html" style="color: #ea580c; font-weight: 700;">Feedback</a>
+</nav>
   </div>
 </header>
 
@@ -158,5 +160,103 @@
 </footer>
 
 <script src="js/main.js"></script>
+<!-- Glassmorphism Chatbot Window -->
+<div id="chatWindow" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.8); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 1000; overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif;">
+    
+    <div style="background: linear-gradient(135deg, #1a2b3c, #2a3b4c); color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+        <span>XYZ Support & Analytics Engine</span>
+        <span id="closeChat" style="cursor: pointer; font-size: 16px;">✖</span>
+    </div>
+    
+    <div id="chatBody" style="height: 260px; padding: 15px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="background: #eef2f5; padding: 10px; border-radius: 8px; align-self: flex-start; max-width: 85%; border: 1px solid #d9e4ec; color: #333;">
+            Hello! I analyze your business operations. Try typing or clicking below:
+        </div>
+    </div>
+
+    <!-- Quick Reply Chips -->
+    <div style="padding: 8px 12px; background: #f8fafc; display: flex; gap: 6px; border-top: 1px solid #eee; overflow-x: auto;">
+        <button onclick="sendPreset('frequent')" style="background:#e2e8f0; border:none; padding:4px 8px; border-radius:12px; font-size:11px; cursor:pointer; white-space:nowrap;">🔥 Most Frequent</button>
+        <button onclick="sendPreset('least')" style="background:#e2e8f0; border:none; padding:4px 8px; border-radius:12px; font-size:11px; cursor:pointer; white-space:nowrap;">❄️ Least Occurred</button>
+        <button onclick="sendPreset('help')" style="background:#e2e8f0; border:none; padding:4px 8px; border-radius:12px; font-size:11px; cursor:pointer; white-space:nowrap;">📋 File Enquiry</button>
+    </div>
+    
+    <div style="display: flex; padding: 10px; border-top: 1px solid rgba(0,0,0,0.1); background: #fff;">
+        <input type="text" id="chatInput" placeholder="Ask about issues or stats..." style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; outline: none; font-size: 13px;">
+        <button id="sendChat" style="background: #ea580c; color: white; border: none; padding: 8px 15px; margin-left: 5px; border-radius: 4px; cursor: pointer; font-weight: bold;">Send</button>
+    </div>
+</div>
+
+<script>
+    const toggle = document.getElementById('chatbotToggle');
+    const chatWin = document.getElementById('chatWindow');
+    const closeBtn = document.getElementById('closeChat');
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendChat');
+    const body = document.getElementById('chatBody');
+
+    if(toggle) toggle.addEventListener('click', () => chatWin.style.display = 'block');
+    if(closeBtn) closeBtn.addEventListener('click', () => chatWin.style.display = 'none');
+
+    function addMessage(text, sender) {
+        const msg = document.createElement('div');
+        msg.style.padding = '10px';
+        msg.style.borderRadius = '8px';
+        msg.style.maxWidth = '85%';
+        msg.style.lineHeight = '1.4';
+        
+        if (sender === 'user') {
+            msg.style.background = '#ea580c';
+            msg.style.color = 'white';
+            msg.style.alignSelf = 'flex-end';
+        } else {
+            msg.style.background = '#eef2f5';
+            msg.style.color = '#333';
+            msg.style.alignSelf = 'flex-start';
+            msg.style.border = '1px solid #d9e4ec';
+        }
+        msg.innerText = text;
+        body.appendChild(msg);
+        body.scrollTop = body.scrollHeight;
+    }
+
+    function processQuery(rawText) {
+        const text = rawText.trim().toLowerCase();
+        addMessage(rawText, 'user');
+
+        setTimeout(() => {
+            if (text.includes('frequent') || text.includes('most') || text.includes('common')) {
+                addMessage('📊 Frequent Business Bottlenecks:\n1. Password & Auth Token Sync Failures (34%)\n2. UI/UX Navigation Redirection (22%)\n3. API Gateway Timeout Exceptions (15%)', 'bot');
+            } else if (text.includes('least') || text.includes('rare') || text.includes('infrequent')) {
+                addMessage('📉 Rare System Incidents:\n1. PostgreSQL Database Deadlocks (<2%)\n2. Core Microservice Container Crashes (<1%)', 'bot');
+            } else if (text.includes('help') || text.includes('enquiry') || text.includes('problem')) {
+                addMessage('Redirecting you to our secure support channel...', 'bot');
+                setTimeout(() => window.location.href = 'contact.html', 1000);
+            } else {
+                addMessage('I track database parameters and system metrics. Try asking for "most frequent" issues, "least occurred" metrics, or type "help" to file an enquiry.', 'bot');
+            }
+        }, 500);
+    }
+
+    function sendPreset(type) {
+        if(type === 'frequent') processQuery('What are the most frequent issues?');
+        if(type === 'least') processQuery('Show least occurred problems');
+        if(type === 'help') processQuery('I want to file an enquiry');
+    }
+
+    if(sendBtn) {
+        sendBtn.addEventListener('click', () => {
+            if (!input.value.trim()) return;
+            processQuery(input.value);
+            input.value = '';
+        });
+    }
+
+    if(input) {
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+    }
+</script>
 </body>
 </html>

@@ -1,87 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services — XYZ Pvt. Ltd.</title>
-<meta name="description" content="Consulting, HR Solutions, Software Development, AI &amp; Innovative Solutions, and Cybersecurity services from XYZ Pvt. Ltd.">
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYZ Pvt. Ltd. - Services</title>
+    
+    <!-- Importing the cool, modern Plus Jakarta Sans font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        /* --- Base Theme & Canvas Background --- */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #eef2f3 0%, #d9e4ec 100%);
+            color: #1a2b3c;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #ea580c;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #556b80;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-left: 30px;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #1a2b3c;
+            border-bottom: 2px solid #ea580c;
+        }
+
+        /* --- Main Content Header --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 50px;
+        }
+
+        .page-header span {
+            color: #7a8b9a;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .page-header h1 {
+            font-size: 54px;
+            font-weight: 700;
+            margin: 15px 0;
+            letter-spacing: -1.5px;
+            color: #0f172a;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #556b80;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* --- Glassmorphism Service Cards --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03), 
+                        inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-radius: 12px;
+            padding: 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06), 
+                        inset 0 1px 0 rgba(255, 255, 255, 1);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .svc-badge {
+            display: inline-block;
+            border: 1px solid #ea580c;
+            color: #ea580c;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: #556b80;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .full-width-card {
+            grid-column: 1 / -1;
+        }
+    </style>
 </head>
-<body class="sheet-frame">
-<span class="reg-tr"></span><span class="reg-bl"></span>
+<body>
 
-<header class="site-header">
-  <div class="nav-inner">
-    <a class="brand" href="index.html">XYZ Pvt. Ltd. <span class="brand-code">SHEET&nbsp;03</span></a>
-    <button class="nav-toggle" aria-label="Toggle navigation">MENU</button>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html" class="active">Services</a>
-      <a href="industries.html">Industries</a>
-      <a href="careers.html">Careers</a>
-      <a href="contact.html">Contact</a>
+    <nav>
+        <div class="logo">XYZ Pvt. Ltd. <span>Sheet 03</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="industries.html">Industries</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact</a>
+            <!-- Highlighted Feedback Link -->
+            <a href="feedback.html" style="color: #ea580c; font-weight: 700;">Feedback</a>
+        </div>
     </nav>
-  </div>
-</header>
 
-<main>
-  <div class="page-hero">
-    <span class="eyebrow mono">01 / Services</span>
-    <h1>Five service lines, specified.</h1>
-    <p style="max-width:640px; color:var(--mono-gray);">Each engagement starts from one of these five disciplines — often combined. Pick a starting point below or tell us the problem in the enquiry form.</p>
-  </div>
+    <div class="container">
+        <div class="page-header">
+            <span>01 / SERVICES</span>
+            <h1>Five service lines, specified.</h1>
+            <p>Each engagement starts from one of these five disciplines — often combined. Pick a starting point below or tell us the problem in the enquiry form.</p>
+        </div>
 
-  <section style="padding-top:0;">
-    <div class="grid grid-2">
-      <div class="spec-card" id="consulting">
-        <span class="spec-code">SVC-01</span>
-        <h3>Consulting</h3>
-        <p>Technical and business strategy engagements — architecture reviews, build-vs-buy calls, and roadmap planning.</p>
-      </div>
-      <div class="spec-card" id="hr">
-        <span class="spec-code">SVC-02</span>
-        <h3>Human Resource Solutions</h3>
-        <p>HR process design and tooling, including the applicant workflows that power our own Careers portal.</p>
-      </div>
-      <div class="spec-card" id="software">
-        <span class="spec-code">SVC-03</span>
-        <h3>Software Development</h3>
-        <p>Full-stack builds on Node.js/Express with PostgreSQL — from a single API to a full product.</p>
-      </div>
-      <div class="spec-card" id="ai">
-        <span class="spec-code">SVC-04</span>
-        <h3>AI &amp; Innovative Solutions</h3>
-        <p>Applied AI features — search, automation, and decision support — integrated into existing systems.</p>
-      </div>
-      <div class="spec-card" id="cybersecurity" style="grid-column: 1 / -1;">
-        <span class="spec-code">SVC-05</span>
-        <h3>Cybersecurity</h3>
-        <p>Security audits, secure-by-default engineering review, and hardening for web applications and infrastructure — parameterised data access, validated file handling, and least-privilege deployment as standard practice, not an add-on.</p>
-      </div>
+        <!-- Vis.js Library for the Interactive Graph -->
+        <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+        <div style="position: relative;">
+            <!-- Interactive Node Graph Canvas with Hover-Card Support -->
+            <div id="serviceGraph" style="width: 100%; height: 400px; background: rgba(255, 255, 255, 0.5); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.8); margin-top: 30px; box-shadow: inset 0 0 15px rgba(255,255,255,0.6);"></div>
+            
+            <!-- Floating Info Preview Box on Hover -->
+            <div id="nodeHoverCard" style="display: none; position: absolute; top: 40px; right: 20px; width: 240px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.1); pointer-events: none; font-size: 13px; z-index: 10;">
+                <h4 id="cardTitle" style="margin: 0 0 5px 0; color: #ea580c;"></h4>
+                <p id="cardDesc" style="margin: 0; color: #475569; line-height: 1.4;"></p>
+            </div>
+        </div>
+
+        <script>
+            const nodesData = [
+                { id: 1, label: 'XYZ Engine', title: 'Central Core Architecture & Dispatch Layer', shape: 'box', color: '#ea580c', font: { color: 'white', size: 16, bold: true } },
+                { id: 2, label: 'Consulting', title: 'Technical and business strategy engagements — architecture reviews and roadmap planning.', shape: 'box', color: '#ffffff' },
+                { id: 3, label: 'HR Solutions', title: 'HR process design and tooling, including automated applicant tracking workflows.', shape: 'box', color: '#ffffff' },
+                { id: 4, label: 'Software Dev', title: 'Full-stack builds on Node.js/Express with PostgreSQL — scalable and modular.', shape: 'box', color: '#ffffff' },
+                { id: 5, label: 'AI & Innovation', title: 'Applied AI features — intelligent search, support chat filtering, and decision automation.', shape: 'box', color: '#ffffff' },
+                { id: 6, label: 'Cybersecurity', title: 'Security audits, secure-by-default engineering reviews, and vulnerability hardening.', shape: 'box', color: '#ffffff' }
+            ];
+
+            const edgesData = [
+                { from: 1, to: 2, color: { color: '#cbd5e1' } }, 
+                { from: 1, to: 3, color: { color: '#cbd5e1' } }, 
+                { from: 1, to: 4, color: { color: '#cbd5e1' } }, 
+                { from: 1, to: 5, color: { color: '#cbd5e1' } }, 
+                { from: 1, to: 6, color: { color: '#cbd5e1' } }
+            ];
+
+            const container = document.getElementById('serviceGraph');
+            const network = new vis.Network(container, { nodes: new vis.DataSet(nodesData), edges: new vis.DataSet(edgesData) }, {
+                physics: { stabilization: false, barnesHut: { springLength: 160 } },
+                interaction: { hover: true }
+            });
+
+            const hoverCard = document.getElementById('nodeHoverCard');
+            const cardTitle = document.getElementById('cardTitle');
+            const cardDesc = document.getElementById('cardDesc');
+
+            network.on("hoverNode", function (params) {
+                const nodeId = params.node;
+                const nodeObj = nodesData.find(n => n.id === nodeId);
+                if (nodeObj && nodeObj.title) {
+                    cardTitle.innerText = nodeObj.label;
+                    cardDesc.innerText = nodeObj.title;
+                    hoverCard.style.display = 'block';
+                }
+            });
+
+            network.on("blurNode", function (params) {
+                hoverCard.style.display = 'none';
+            });
+        </script>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="svc-badge">SVC-01</span>
+                <h3>Consulting</h3>
+                <p>Technical and business strategy engagements — architecture reviews, build-vs-buy calls, and roadmap planning.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="svc-badge">SVC-02</span>
+                <h3>Human Resource Solutions</h3>
+                <p>HR process design and tooling, including the applicant workflows that power our own Careers portal.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="svc-badge">SVC-03</span>
+                <h3>Software Development</h3>
+                <p>Full-stack builds on Node.js/Express with PostgreSQL — from a single API to a full product.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="svc-badge">SVC-04</span>
+                <h3>AI & Innovative Solutions</h3>
+                <p>Applied AI features — search, automation, and decision support — integrated into existing systems.</p>
+            </div>
+
+            <div class="service-card full-width-card">
+                <span class="svc-badge">SVC-05</span>
+                <h3>Cybersecurity</h3>
+                <p>Security audits, secure-by-default engineering review, and hardening for web applications and infrastructure — parameterised data access, validated file handling, and least-privilege deployment as standard practice, not an add-on.</p>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <section>
-    <div class="dim-line"><span class="mono">Ready to scope a project?</span></div>
-    <a href="contact.html" class="btn btn-primary">Start an enquiry</a>
-  </section>
-</main>
-
-<footer class="title-block">
-  <div class="title-block-inner">
-    <div class="tb-cell"><span class="mono">Project</span><strong>XYZ Pvt. Ltd. — Corporate Site</strong></div>
-    <div class="tb-cell"><span class="mono">Sheet</span><strong>03 / Services</strong></div>
-    <div class="tb-cell"><span class="mono">Scale</span><strong>Responsive</strong></div>
-    <div class="tb-cell"><span class="mono">Rev</span><strong>1.0</strong></div>
-    <div class="tb-cell"><span class="mono">Status</span><strong>In development</strong></div>
-  </div>
-  <div class="title-block-bottom">
-    <span>&copy; 2026 XYZ Pvt. Ltd. All rights reserved.</span>
-    <span>Consulting &middot; HR Solutions &middot; Software Development &middot; AI &amp; Innovation &middot; Cybersecurity</span>
-  </div>
-</footer>
-
-<script src="js/main.js"></script>
 </body>
 </html>
