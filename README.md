@@ -85,7 +85,7 @@ A modern, full-stack enterprise web application built around an engineering blue
 
 ## 🚀 Service Lines
 1. **SVC-01: Consulting** — Technical and business strategy engagements, architecture reviews, and roadmap planning.
-2. **SVC-02: Human Resource Solutions** — HR process design and automated applicant workflows powering the Careers portal.
+2. **SVC-02: Human Resource Soxlutions** — HR process design and automated applicant workflows powering the Careers portal.
 3. **SVC-03: Software Development** — Full-stack builds on Node.js/Express with PostgreSQL.
 4. **SVC-04: AI & Innovative Solutions** — Applied AI features, smart keyword analytics chat filtering, and decision automation.
 5. **SVC-05: Cybersecurity** — Vulnerability audits, secure-by-default engineering reviews, and infrastructure hardening.

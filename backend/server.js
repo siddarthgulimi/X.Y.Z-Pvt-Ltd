@@ -21,17 +21,15 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 const contactRoutes = require('./routes/contact');
 const applyRoutes = require('./routes/apply');
 const adminRoutes = require('./routes/admin');
-// Add this near your other routes in server.js
 const navigatorRoutes = require('./routes/navigator');
-app.use('/api/navigate', navigatorRoutes);
-
-// Mount API Endpoints
-app.use('/api/contact', contactRoutes);
-app.use('/api/apply', applyRoutes);
-app.use('/api/admin', adminRoutes);
 const authRoutes = require('./routes/auth');
 const enquiryRoutes = require('./routes/enquiries');
 
+// Mount API Endpoints
+app.use('/api/navigate', navigatorRoutes);
+app.use('/api/contact', contactRoutes);
+app.use('/api/apply', applyRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/enquiries', enquiryRoutes);
 
@@ -42,5 +40,5 @@ app.get('/', (req, res) => {
 
 // Start Server
 app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${3000}`);
+    console.log(`Server running on port ${PORT}`);
 });
